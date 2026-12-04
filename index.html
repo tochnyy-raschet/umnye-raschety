@@ -1,191 +1,313 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#176b55">
-  <title>Умные расчёты — бесплатные онлайн-калькуляторы</title>
-  <meta name="description" content="Бесплатные онлайн-калькуляторы для ремонта и дома: расчёт обоев, краски и плитки. Быстро, просто и без регистрации.">
-  <style>
-    :root{--green:#176b55;--green2:#e8f4ef;--ink:#17231f;--muted:#63716b;--line:#e2e9e5;--paper:#f7faf8;--white:#fff;--shadow:0 12px 35px rgba(24,61,46,.08)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-    a{color:inherit}
-    .wrap{width:min(1100px,calc(100% - 36px));margin:auto}
-    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-    .top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.4px}
-    .logo{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:21px}
-    nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
-    nav a{text-decoration:none} nav a:hover{color:var(--green)}
-    .hero{padding:66px 0 42px;background:radial-gradient(circle at 85% 15%,#dcefe6 0,transparent 30%),linear-gradient(135deg,#f3faf6,#fff)}
-    .eyebrow{display:inline-block;background:var(--green2);color:var(--green);font-weight:700;font-size:12px;padding:6px 11px;border-radius:30px;letter-spacing:.3px}
-    h1{font-size:clamp(34px,5vw,55px);line-height:1.08;letter-spacing:-1.8px;max-width:760px;margin:18px 0}
-    .hero p{max-width:650px;color:var(--muted);font-size:18px;margin:0 0 26px}
-    .cta{display:inline-flex;background:var(--green);color:white;text-decoration:none;padding:12px 19px;border-radius:12px;font-weight:700}
-    .section{padding:48px 0}
-    .section-head{margin-bottom:22px}
-    h2{font-size:30px;letter-spacing:-.8px;margin:0 0 7px}
-    .sub{color:var(--muted);margin:0}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-    .card-icon{width:44px;height:44px;border-radius:13px;background:var(--green2);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-    .card h3{margin:0 0 6px;font-size:19px}
-    .card p{margin:0;color:var(--muted);font-size:14px}
-    .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-    .calc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);scroll-margin-top:95px}
-    .calc h3{font-size:21px;margin:0 0 5px}
-    .calc .hint{color:var(--muted);font-size:14px;margin:0 0 19px}
-    .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    label{display:block;font-size:13px;font-weight:650;color:#35443d;margin-bottom:6px}
-    input{width:100%;padding:11px 12px;border:1px solid #d6e0da;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
-    input:focus{outline:3px solid #d8eee4;border-color:var(--green)}
-    .field.full{grid-column:1/-1}
-    .calculate{border:0;background:var(--green);color:#fff;font:700 15px inherit;padding:12px 16px;border-radius:10px;cursor:pointer;margin-top:16px;width:100%}
-    .calculate:hover{background:#105640}
-    .result{display:none;margin-top:15px;padding:15px;background:var(--green2);border-radius:12px;color:#174b3b}
-    .result.show{display:block}
-    .result strong{font-size:25px;display:block;line-height:1.25;margin:3px 0}
-    .result small{display:block;color:#42685a;margin-top:5px}
-    .note{font-size:12px;color:var(--muted);margin-top:12px}
-    .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
-    .about p{color:var(--muted)}
-    .points{display:grid;gap:12px}
-    .point{display:flex;gap:12px;align-items:flex-start}
-    .check{color:var(--green);font-weight:900}
-    footer{padding:28px 0;color:var(--muted);font-size:13px}
-    .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){nav{gap:12px;font-size:12px}.cards{grid-template-columns:1fr}.calc-grid,.about-grid{grid-template-columns:1fr}.hero{padding:48px 0 34px}.calc{padding:19px}}
-    @media(max-width:420px){.top{height:auto;min-height:66px;align-items:flex-start;padding:13px 0;flex-direction:column;gap:8px}nav{width:100%;justify-content:space-between}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Точный расчёт — строительные калькуляторы</title>
+<meta name="description" content="Бесплатные калькуляторы ремонта: обои, краска, плитка, ламинат, линолеум, штукатурка и стоимость ремонта.">
+<style>
+:root{--blue:#2468c9;--dark:#172b4d;--bg:#f3f6fb;--muted:#667085;--line:#e4e9f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#202b3c;font:16px/1.5 Arial,sans-serif}
+header{background:linear-gradient(120deg,#142746,#2864a5);color:white;padding:35px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}
+.brand{font-size:21px;font-weight:bold}
+header h1{font-size:clamp(29px,5vw,43px);line-height:1.15;margin:35px 0 12px}
+header p{color:#e0eafa;max-width:650px;margin:0}
+main{padding:30px 0 55px}
+.intro{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card,.calculator,.info{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #172b4d09}
+.card{cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#9bbce9;box-shadow:0 8px 24px #172b4d14}
+.card .emoji{font-size:32px}
+.card h2{color:var(--dark);font-size:20px;margin:9px 0 4px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.open{display:inline-block;margin-top:15px;color:var(--blue);font-weight:bold;font-size:14px}
+.calculator{display:none}
+.calculator h2{margin:0 0 6px;color:var(--dark);font-size:25px}
+.desc{color:var(--muted);margin:0 0 20px;font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;color:#475467;font-size:14px;font-weight:bold}
+input,select{width:100%;margin-top:6px;padding:12px;border:1px solid #d5dce6;border-radius:9px;font:inherit;background:white}
+input:focus,select:focus{outline:2px solid #c8defd;border-color:var(--blue)}
+button{border:0;border-radius:9px;padding:12px 19px;background:var(--blue);color:white;font-size:15px;font-weight:bold;cursor:pointer;margin-top:17px}
+button:hover{background:#1855a8}
+.back{background:#eaf1fa;color:var(--dark);margin:0 0 18px}
+.back:hover{background:#dce9fa}
+.result{display:none;margin-top:18px;padding:16px;background:#edf7f2;border:1px solid #ccebdc;border-radius:10px;color:#155d43}
+.result strong{font-size:23px;display:block;margin-bottom:4px}
+.result p{margin:5px 0}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.info{margin-top:25px}
+.info h2{color:var(--dark)}
+.info p,.info li{color:#586579}
+footer{padding:24px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header h1{margin-top:25px}}
+</style>
 </head>
 <body>
+
 <header>
-  <div class="wrap top">
-    <a class="brand" href="#" aria-label="Умные расчёты — главная"><span class="logo">∑</span>Умные расчёты</a>
-    <nav aria-label="Основная навигация">
-      <a href="#calculators">Калькуляторы</a><a href="#about">О проекте</a>
-    </nav>
-  </div>
+<div class="wrap">
+<div class="brand">🔷 Точный расчёт</div>
+<h1>Рассчитайте материалы и стоимость ремонта</h1>
+<p>Выберите нужный калькулятор, введите размеры и получите предварительный расчёт.</p>
+</div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">БЕСПЛАТНО · БЕЗ РЕГИСТРАЦИИ</span>
-      <h1>Считайте нужное.<br>Планируйте уверенно.</h1>
-      <p>Простые онлайн-калькуляторы для ремонта и дома. Узнайте, сколько понадобится обоев, краски или плитки — за пару минут.</p>
-      <a class="cta" href="#calculators">Выбрать калькулятор&nbsp; ↓</a>
-    </div>
-  </section>
+<main class="wrap">
+<div id="home">
+<p class="intro">Выберите инструмент для расчёта:</p>
+<div class="grid">
+<div class="card" onclick="openCalc('wallpaper')">
+<div class="emoji">🧱</div><h2>Обои</h2>
+<p>Количество рулонов с учётом раппорта рисунка.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+<div class="card" onclick="openCalc('paint')">
+<div class="emoji">🖌️</div><h2>Краска</h2>
+<p>Расход краски и количество литров.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+<div class="card" onclick="openCalc('tile')">
+<div class="emoji">◻️</div><h2>Плитка</h2>
+<p>Количество плиток и запас на подрезку.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+<div class="card" onclick="openCalc('laminate')">
+<div class="emoji">🪵</div><h2>Ламинат</h2>
+<p>Площадь покрытия и количество упаковок.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+<div class="card" onclick="openCalc('linoleum')">
+<div class="emoji">📏</div><h2>Линолеум</h2>
+<p>Расчёт длины и ширины рулона.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+<div class="card" onclick="openCalc('plaster')">
+<div class="emoji">🏠</div><h2>Штукатурка</h2>
+<p>Количество сухой смеси для стен.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+<div class="card" onclick="openCalc('repair')" style="grid-column:1/-1">
+<div class="emoji">🧮</div><h2>Стоимость ремонта</h2>
+<p>Предварительная смета: работы, материалы и резерв.</p>
+<span class="open">Открыть расчёт →</span>
+</div>
+</div>
+</div>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <h2>Полезные расчёты для дома</h2>
-      <p class="sub">Введите размеры — калькулятор покажет ориентировочное количество материалов.</p>
-    </div>
-    <div class="cards">
-      <article class="card"><div class="card-icon">🧻</div><h3>Обои</h3><p>Оцените количество рулонов с учётом размеров комнаты и проёмов.</p></article>
-      <article class="card"><div class="card-icon">🖌️</div><h3>Краска</h3><p>Рассчитайте примерный объём краски для стен с учётом числа слоёв.</p></article>
-      <article class="card"><div class="card-icon">▦</div><h3>Плитка</h3><p>Узнайте количество плиток и запас на подрезку.</p></article>
-    </div>
-  </section>
+<!-- ОБОИ -->
+<section class="calculator" id="wallpaper">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Расчёт обоев</h2><p class="desc">Количество рулонов с учётом подгонки рисунка.</p>
+<div class="fields">
+<label>Периметр комнаты, м<input id="wper" type="number" value="16" min="0"></label>
+<label>Высота потолка, м<input id="wh" type="number" value="2.7" min="0"></label>
+<label>Ширина рулона, м<input id="ww" type="number" value="1.06" min="0"></label>
+<label>Длина рулона, м<input id="wl" type="number" value="10.05" min="0"></label>
+<label>Раппорт рисунка, см<input id="wr" type="number" value="64" min="0"></label>
+<label>Запас, %<input id="we" type="number" value="10" min="0"></label>
+</div>
+<button onclick="wallpaper()">Рассчитать</button><div class="result" id="wres"></div>
+<p class="note">Раппорт 0 — рисунок без подгонки. Окна и двери не вычитаются.</p>
+</section>
 
-  <section class="section wrap" id="calculators">
-    <div class="section-head"><h2>Онлайн-калькуляторы</h2><p class="sub">Все значения вводятся в метрах, если не указано иное.</p></div>
-    <div class="calc-grid">
-      <section class="calc" id="wallpaper">
-        <h3>🧻 Калькулятор обоев</h3><p class="hint">Расчёт по периметру комнаты и длине рулона.</p>
-        <div class="fields">
-          <div><label for="wl">Длина комнаты, м</label><input id="wl" type="number" min=".1" step=".1" value="5"></div>
-          <div><label for="ww">Ширина комнаты, м</label><input id="ww" type="number" min=".1" step=".1" value="4"></div>
-          <div><label for="wh">Высота стен, м</label><input id="wh" type="number" min=".1" step=".1" value="2.7"></div>
-          <div><label for="rw">Ширина рулона, м</label><input id="rw" type="number" min=".1" step=".01" value=".53"></div>
-          <div><label for="rl">Длина рулона, м</label><input id="rl" type="number" min=".1" step=".1" value="10"></div>
-          <div><label for="wo">Площадь дверей и окон, м²</label><input id="wo" type="number" min="0" step=".1" value="4"></div>
-        </div>
-        <button class="calculate" onclick="wallpaper()">Рассчитать обои</button>
-        <div class="result" id="wallpaperResult" aria-live="polite"></div>
-        <p class="note">Оценка без подбора рисунка и раппорта. Для сложных помещений добавьте запас.</p>
-      </section>
+<!-- КРАСКА -->
+<section class="calculator" id="paint">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Расчёт краски</h2><p class="desc">Укажите площадь, расход и количество слоёв.</p>
+<div class="fields">
+<label>Площадь стен, м²<input id="pa" type="number" value="45" min="0"></label>
+<label>Расход, м²/л<input id="pr" type="number" value="10" min="0"></label>
+<label>Количество слоёв<input id="pl" type="number" value="2" min="1"></label>
+<label>Запас, %<input id="pe" type="number" value="10" min="0"></label>
+</div>
+<button onclick="paint()">Рассчитать</button><div class="result" id="pres"></div>
+</section>
 
-      <section class="calc" id="paint">
-        <h3>🖌️ Калькулятор краски</h3><p class="hint">Оценка количества краски для стен.</p>
-        <div class="fields">
-          <div><label for="pl">Длина комнаты, м</label><input id="pl" type="number" min=".1" step=".1" value="5"></div>
-          <div><label for="pw">Ширина комнаты, м</label><input id="pw" type="number" min=".1" step=".1" value="4"></div>
-          <div><label for="ph">Высота стен, м</label><input id="ph" type="number" min=".1" step=".1" value="2.7"></div>
-          <div><label for="po">Площадь проёмов, м²</label><input id="po" type="number" min="0" step=".1" value="4"></div>
-          <div><label for="pc">Покрытие краски, м²/л</label><input id="pc" type="number" min=".1" step=".1" value="10"></div>
-          <div><label for="pn">Количество слоёв</label><input id="pn" type="number" min="1" max="10" step="1" value="2"></div>
-        </div>
-        <button class="calculate" onclick="paint()">Рассчитать краску</button>
-        <div class="result" id="paintResult" aria-live="polite"></div>
-        <p class="note">Фактический расход зависит от поверхности, инструмента и рекомендаций производителя.</p>
-      </section>
+<!-- ПЛИТКА -->
+<section class="calculator" id="tile">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Расчёт плитки</h2><p class="desc">Количество плиток с запасом на подрезку.</p>
+<div class="fields">
+<label>Площадь поверхности, м²<input id="ta" type="number" value="12" min="0"></label>
+<label>Длина плитки, см<input id="tl" type="number" value="30" min="0"></label>
+<label>Ширина плитки, см<input id="tw" type="number" value="30" min="0"></label>
+<label>Запас, %<input id="te" type="number" value="10" min="0"></label>
+</div>
+<button onclick="tile()">Рассчитать</button><div class="result" id="tres"></div>
+</section>
 
-      <section class="calc" id="tiles">
-        <h3>▦ Калькулятор плитки</h3><p class="hint">Расчёт количества плиток на прямоугольную площадь.</p>
-        <div class="fields">
-          <div><label for="tl">Длина поверхности, м</label><input id="tl" type="number" min=".01" step=".1" value="4"></div>
-          <div><label for="tw">Ширина поверхности, м</label><input id="tw" type="number" min=".01" step=".1" value="3"></div>
-          <div><label for="tsl">Длина плитки, см</label><input id="tsl" type="number" min=".1" step=".1" value="30"></div>
-          <div><label for="tsw">Ширина плитки, см</label><input id="tsw" type="number" min=".1" step=".1" value="30"></div>
-          <div class="field full"><label for="twaste">Запас на подрезку, %</label><input id="twaste" type="number" min="0" max="100" step="1" value="10"></div>
-        </div>
-        <button class="calculate" onclick="tiles()">Рассчитать плитку</button>
-        <div class="result" id="tilesResult" aria-live="polite"></div>
-        <p class="note">Расчёт по площади. Сложная раскладка, швы и рисунок могут изменить расход.</p>
-      </section>
-    </div>
-  </section>
+<!-- ЛАМИНАТ -->
+<section class="calculator" id="laminate">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Расчёт ламината</h2><p class="desc">Площадь помещения и количество упаковок.</p>
+<div class="fields">
+<label>Длина комнаты, м<input id="ll" type="number" value="5" min="0"></label>
+<label>Ширина комнаты, м<input id="lw" type="number" value="3.5" min="0"></label>
+<label>Площадь упаковки, м²<input id="lp" type="number" value="2.2" min="0"></label>
+<label>Запас, %<input id="le" type="number" value="7" min="0"></label>
+</div>
+<button onclick="laminate()">Рассчитать</button><div class="result" id="lres"></div>
+</section>
 
-  <section class="section about" id="about">
-    <div class="wrap about-grid">
-      <div><h2>Расчёты без лишней сложности</h2><p>«Умные расчёты» — небольшой справочный проект с бесплатными инструментами для повседневных задач. Мы стремимся делать расчёты понятными и показывать, какие исходные данные влияют на результат.</p></div>
-      <div class="points">
-        <div class="point"><span class="check">✓</span><span>Бесплатно и без регистрации</span></div>
-        <div class="point"><span class="check">✓</span><span>Работает на телефоне и компьютере</span></div>
-        <div class="point"><span class="check">✓</span><span>Введённые значения обрабатываются прямо в браузере</span></div>
-        <div class="point"><span class="check">✓</span><span>Результаты — ориентир, а не замена замерам и инструкциям производителя</span></div>
-      </div>
-    </div>
-  </section>
+<!-- ЛИНОЛЕУМ -->
+<section class="calculator" id="linoleum">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Расчёт линолеума</h2><p class="desc">Расчёт длины рулона для помещения.</p>
+<div class="fields">
+<label>Длина комнаты, м<input id="nl" type="number" value="5" min="0"></label>
+<label>Ширина комнаты, м<input id="nw" type="number" value="3.2" min="0"></label>
+<label>Ширина рулона, м<input id="nr" type="number" value="3.5" min="0"></label>
+<label>Запас по длине, м<input id="ne" type="number" value="0.2" min="0"></label>
+</div>
+<button onclick="linoleum()">Рассчитать</button><div class="result" id="nres"></div>
+</section>
+
+<!-- ШТУКАТУРКА -->
+<section class="calculator" id="plaster">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Расчёт штукатурки</h2><p class="desc">Количество сухой смеси для выравнивания стен.</p>
+<div class="fields">
+<label>Площадь стен, м²<input id="ga" type="number" value="35" min="0"></label>
+<label>Толщина слоя, мм<input id="gt" type="number" value="10" min="0"></label>
+<label>Расход, кг/м² на 1 мм<input id="gr" type="number" value="1.2" min="0"></label>
+<label>Вес мешка, кг<input id="gb" type="number" value="30" min="0"></label>
+</div>
+<button onclick="plaster()">Рассчитать</button><div class="result" id="gres"></div>
+</section>
+
+<!-- РЕМОНТ -->
+<section class="calculator" id="repair">
+<button class="back" onclick="goHome()">← Все калькуляторы</button>
+<h2>Стоимость ремонта</h2>
+<p class="desc">Ориентировочная смета с разделением стоимости работ и материалов.</p>
+<div class="fields">
+<label>Регион
+<select id="region">
+<option value="1.35">Москва</option>
+<option value="1.2">Санкт-Петербург</option>
+<option value="1">Другие регионы РФ</option>
+</select></label>
+<label>Тип ремонта
+<select id="rtype">
+<option value="cosmetic">Косметический</option>
+<option value="capital">Капитальный</option>
+<option value="turnkey">Под ключ</option>
+</select></label>
+<label>Площадь квартиры, м²<input id="ra" type="number" value="50" min="1"></label>
+<label>Уровень материалов
+<select id="level">
+<option value="0.8">Эконом</option>
+<option value="1">Стандарт</option>
+<option value="1.45">Комфорт</option>
+</select></label>
+<label>Резерв на непредвиденные расходы, %
+<input id="reserve" type="number" value="10" min="0"></label>
+</div>
+<button onclick="repair()">Рассчитать стоимость ремонта</button>
+<div class="result" id="rres"></div>
+<p class="note">Цены в калькуляторе являются предварительными модельными ориентирами, а не подтверждённой статистикой рынка. Реальная смета зависит от состояния объекта, объёма работ, региона и выбранных материалов. Для точной оценки нужны замеры и предложения подрядчиков.</p>
+</section>
+
+<section class="info" id="about">
+<h2>О проекте «Точный расчёт»</h2>
+<p>Бесплатные онлайн-инструменты для предварительного расчёта строительных и отделочных материалов. Все вычисления выполняются в браузере.</p>
+<h3>Как пользоваться</h3>
+<ol>
+<li>Выберите нужный калькулятор.</li>
+<li>Введите размеры и параметры.</li>
+<li>Нажмите кнопку расчёта.</li>
+<li>Получите ориентировочное количество материалов или стоимость.</li>
+</ol>
+</section>
 </main>
 
-<footer><div class="wrap foot"><span>© <span id="year"></span> Умные расчёты</span><span>Бесплатные инструменты для дома</span></div></footer>
+<footer><div class="wrap">© <span id="year"></span> Точный расчёт. Все права защищены.</div></footer>
 
 <script>
-  const val = id => Number(document.getElementById(id).value);
-  const valid = (...xs) => xs.every(x => Number.isFinite(x) && x >= 0);
-  const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
-  function show(id, title, detail){const el=document.getElementById(id);el.innerHTML=`${title}<strong>${detail}</strong>`;el.classList.add('show')}
-  function fail(id,msg){show(id,'Проверьте введённые значения',`<span style="font-size:15px">${msg}</span>`)}
-  function wallpaper(){
-    const L=val('wl'),W=val('ww'),H=val('wh'),rw=val('rw'),rl=val('rl'),open=val('wo');
-    if(!valid(L,W,H,rw,rl,open)||!L||!W||!H||!rw||!rl||rl<H||open>(2*(L+W)*H)){fail('wallpaperResult','Проверьте размеры: длина рулона должна быть не меньше высоты стены, а площадь проёмов — не больше площади стен.');return}
-    const perimeter=2*(L+W), wallArea=perimeter*H-open, strips=Math.ceil(perimeter/rw), stripsPerRoll=Math.floor(rl/H), rolls=Math.ceil(strips/stripsPerRoll);
-    show('wallpaperResult','Ориентировочно потребуется рулонов:',fmt(rolls)+ ' рул.');
-    document.getElementById('wallpaperResult').innerHTML+=`<small>Площадь стен: ${fmt(wallArea)} м² · Полотен: ${strips} · Полотен из рулона: ${stripsPerRoll}</small>`;
-  }
-  function paint(){
-    const L=val('pl'),W=val('pw'),H=val('ph'),open=val('po'),coverage=val('pc'),coats=val('pn');
-    if(!valid(L,W,H,open,coverage,coats)||!L||!W||!H||!coverage||!coats||open>2*(L+W)*H||!Number.isInteger(coats)){fail('paintResult','Проверьте размеры, площадь проёмов, расход краски и целое число слоёв.');return}
-    const area=2*(L+W)*H-open, litres=area*coats/coverage;
-    show('paintResult','Расчётный объём краски:',fmt(litres)+' л');
-    document.getElementById('paintResult').innerHTML+=`<small>Площадь окрашивания: ${fmt(area)} м² · С учётом ${coats} слоёв</small>`;
-  }
-  function tiles(){
-    const L=val('tl'),W=val('tw'),a=val('tsl'),b=val('tsw'),waste=val('twaste');
-    if(!valid(L,W,a,b,waste)||!L||!W||!a||!b||waste>100){fail('tilesResult','Размеры должны быть положительными, запас — от 0 до 100%.');return}
-    const area=L*W,tileArea=(a/100)*(b/100),count=Math.ceil(area/tileArea*(1+waste/100));
-    show('tilesResult','Ориентировочно потребуется плиток:',fmt(count)+' шт.');
-    document.getElementById('tilesResult').innerHTML+=`<small>Площадь поверхности: ${fmt(area)} м² · Площадь одной плитки: ${fmt(tileArea)} м² · Запас: ${waste}%</small>`;
-  }
-  document.getElementById('year').textContent=new Date().getFullYear();
-  wallpaper();paint();tiles();
+const $=id=>document.getElementById(id);
+const v=id=>Number($(id).value);
+const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
+function result(id,html){$(id).innerHTML=html;$(id).style.display='block'}
+function valid(a){return a.every(x=>Number.isFinite(x)&&x>=0)}
+function openCalc(id){
+$('home').style.display='none';
+$('about').style.display='none';
+document.querySelectorAll('.calculator').forEach(x=>x.style.display='none');
+$(id).style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+document.querySelectorAll('.calculator').forEach(x=>x.style.display='none');
+$('home').style.display='block';
+$('about').style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function wallpaper(){
+let [p,h,w,l,r,e]=['wper','wh','ww','wl','wr','we'].map(v);
+if(!valid([p,h,w,l,r,e])||w===0||l===0||h===0){result('wres','Проверьте введённые значения.');return}
+let drop=r>0?Math.ceil(h*100/r)*r/100:h;
+let strips=Math.ceil(p/w),perRoll=Math.floor(l/drop);
+if(perRoll<1){result('wres','Рулона недостаточно для одного полотна.');return}
+let rolls=Math.ceil(strips/perRoll*(1+e/100));
+result('wres',`<strong>${rolls} рулонов</strong><p>Полос: ${strips}</p><p>Длина одного полотна с подгонкой: ${fmt(drop)} м</p><p>Полос из одного рулона: ${perRoll}</p>`);
+}
+function paint(){
+let [a,r,l,e]=['pa','pr','pl','pe'].map(v);
+if(!valid([a,r,l,e])||r===0||l===0){result('pres','Проверьте значения.');return}
+result('pres',`<strong>${fmt(a/r*l*(1+e/100))} л</strong>Ориентировочное количество краски с запасом.`);
+}
+function tile(){
+let [a,l,w,e]=['ta','tl','tw','te'].map(v);
+if(!valid([a,l,w,e])||l===0||w===0){result('tres','Проверьте значения.');return}
+let count=Math.ceil(a/(l*w/10000)*(1+e/100));
+result('tres',`<strong>${count} плиток</strong>Площадь одной плитки: ${fmt(l*w/10000)} м².`);
+}
+function laminate(){
+let [l,w,p,e]=['ll','lw','lp','le'].map(v);
+if(!valid([l,w,p,e])||p===0){result('lres','Проверьте значения.');return}
+let area=l*w,need=area*(1+e/100);
+result('lres',`<strong>${Math.ceil(need/p)} упаковок</strong>Площадь помещения: ${fmt(area)} м². С запасом: ${fmt(need)} м².`);
+}
+function linoleum(){
+let [l,w,r,e]=['nl','nw','nr','ne'].map(v);
+if(!valid([l,w,r,e])||r===0){result('nres','Проверьте значения.');return}
+if(w>r){result('nres','Ширина рулона меньше ширины комнаты. Выберите более широкий рулон.');return}
+result('nres',`<strong>${fmt(l+e)} погонных метров</strong>Ширина полотна: ${fmt(r)} м. Площадь покрытия: ${fmt(l*w)} м².`);
+}
+function plaster(){
+let [a,t,r,b]=['ga','gt','gr','gb'].map(v);
+if(!valid([a,t,r,b])||b===0){result('gres','Проверьте значения.');return}
+let kg=a*t*r;
+result('gres',`<strong>${Math.ceil(kg/b)} мешков</strong>Общий вес смеси: ${fmt(kg)} кг.`);
+}
+function repair(){
+let area=v('ra'),region=v('region'),level=v('level'),reserve=v('reserve'),type=$('rtype').value;
+if(!valid([area,region,level,reserve])||area===0){result('rres','Проверьте введённые значения.');return}
+const rates={
+cosmetic:{work:4500,material:3500},
+capital:{work:10000,material:9000},
+turnkey:{work:15000,material:15000}
+};
+let rate=rates[type];
+let work=area*rate.work*region;
+let materials=area*rate.material*region*level;
+let base=work+materials;
+let extra=base*reserve/100;
+let total=base+extra;
+result('rres',`<strong>${fmt(total)} ₽</strong>
+<p>Работы: ${fmt(work)} ₽</p>
+<p>Материалы: ${fmt(materials)} ₽</p>
+<p>Резерв: ${fmt(extra)} ₽</p>
+<p><b>Стоимость за м²: ${fmt(total/area)} ₽</b></p>
+<p>Площадь: ${fmt(area)} м²</p>`);
+}
+$('year').textContent=new Date().getFullYear();
 </script>
 </body>
-</html>
+  </html>
+  
